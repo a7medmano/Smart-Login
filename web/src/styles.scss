@@ -20,3 +20,38 @@ button:disabled {
 a {
   cursor: pointer;
 }
+
+// Phone widths. The page was built for a desktop: the card was a fraction of a fraction of the
+// viewport, so at 360px the fields were 89px wide and every placeholder was cut to "Enter yo…".
+// Below 768 the card takes the width it is given, the padding shrinks to something a phone can
+// afford, the footer sentence wraps before the link instead of through it, and the button is a
+// comfortable 44px to tap.
+@media (max-width: 767.98px) {
+  .container.w-75 {
+    width: 100% !important;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .bg-form.w-75 {
+    width: 100% !important;
+    padding: 1.5rem 1rem !important;
+  }
+
+  .bg-form h1 {
+    font-size: 1.6rem;
+  }
+
+  // Keep the link whole: the sentence may wrap, the anchor may not split mid-phrase.
+  .bg-form p a {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .bg-form .btn {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

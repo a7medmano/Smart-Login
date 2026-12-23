@@ -1,0 +1,16 @@
+# API
+api/bin/
+api/obj/
+api/*.db
+api/*.db-shm
+api/*.db-wal
+api/smartlogin.db*
+
+# Angular
+web/node_modules/
+web/dist/
+web/.angular/
+
+# Editors and OS
+.vscode/
+.DS_Store

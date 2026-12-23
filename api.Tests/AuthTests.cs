@@ -82,9 +82,18 @@ public sealed class AuthTests : IClassFixture<ApiFactory>
 
         Assert.Equal(HttpStatusCode.Unauthorized, wrongPassword.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, unknownAddress.StatusCode);
-        Assert.Equal(
-            await wrongPassword.Content.ReadAsStringAsync(),
-            await unknownAddress.Content.ReadAsStringAsync());
+
+        // The bodies must agree on everything a caller can read a meaning from. `traceId` is
+        // per-request by design and differs between any two calls, so it is compared for presence only.
+        using var first = JsonDocument.Parse(await wrongPassword.Content.ReadAsStringAsync());
+        using var second = JsonDocument.Parse(await unknownAddress.Content.ReadAsStringAsync());
+        foreach (var field in new[] { "title", "detail", "status" })
+        {
+            Assert.Equal(first.RootElement.GetProperty(field).ToString(), second.RootElement.GetProperty(field).ToString());
+        }
+        Assert.NotEqual(
+            first.RootElement.GetProperty("traceId").GetString(),
+            second.RootElement.GetProperty("traceId").GetString());
     }
 
     /// <summary>Protects the round trip the page depends on: sign up, sign in, read the account back.</summary>

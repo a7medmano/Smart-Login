@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace SmartLogin.Api.Migrations;
 
 /// <inheritdoc />
-public partial class _20261223123042_Initial : Migration
+public partial class _20261223125712_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -15,11 +15,11 @@ public partial class _20261223123042_Initial : Migration
             name: "Users",
             columns: table => new
             {
-                Id = table.Column<Guid>(type: "TEXT", nullable: false),
-                Name = table.Column<string>(type: "TEXT", maxLength: 60, nullable: false),
-                Email = table.Column<string>(type: "TEXT", maxLength: 254, nullable: false),
-                PasswordHash = table.Column<string>(type: "TEXT", maxLength: 200, nullable: false),
-                CreatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false)
+                Id = table.Column<Guid>(type: "uuid", nullable: false),
+                Name = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                Email = table.Column<string>(type: "character varying(254)", maxLength: 254, nullable: false),
+                PasswordHash = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
+                CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
             },
             constraints: table =>
             {

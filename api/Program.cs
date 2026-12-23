@@ -130,13 +130,19 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// The schema reaches the database by deploying. Migrate is idempotent: it applies what is pending
-// and does nothing when the history already covers the code.
+// The schema reaches Postgres by deploying: the migrations are Npgsql's, and Migrate is idempotent,
+// so a restart applies what is pending and does nothing when the history already covers the code.
+// A local run without DATABASE_URL uses SQLite, which takes the model directly - the Postgres DDL in
+// Migrations is not what it would execute.
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await db.Database.MigrateAsync();
-    app.Logger.LogInformation("Database ready at {Database}", db.Database.GetDbConnection().Database);
+    if (string.IsNullOrWhiteSpace(databaseUrl))
+        await db.Database.EnsureCreatedAsync();
+    else
+        await db.Database.MigrateAsync();
+    app.Logger.LogInformation("Database ready at {Database} ({Provider})",
+        db.Database.GetDbConnection().Database, db.Database.ProviderName);
 }
 
 app.MapGet("/api/health", async (AppDbContext db) =>

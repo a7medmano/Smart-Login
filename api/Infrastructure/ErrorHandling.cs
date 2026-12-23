@@ -9,6 +9,9 @@ namespace SmartLogin.Api.Infrastructure;
 /// </summary>
 public static class ErrorHandling
 {
+    /// <summary>Registers the problem-details writer and the trace id every failure carries.</summary>
+    /// <param name="services">The service collection being built.</param>
+    /// <returns>The same collection, so calls can be chained.</returns>
     public static IServiceCollection AddProblemResponses(this IServiceCollection services)
     {
         services.AddProblemDetails(options => options.CustomizeProblemDetails = ctx =>
@@ -19,6 +22,12 @@ public static class ErrorHandling
         return services;
     }
 
+    /// <summary>
+    /// Puts the failure handling at the front of the pipeline: HEAD answers like GET, control
+    /// characters are refused, and anything unhandled leaves as a problem document.
+    /// </summary>
+    /// <param name="app">The application being configured.</param>
+    /// <returns>The same application, so calls can be chained.</returns>
     public static WebApplication UseProblemResponses(this WebApplication app)
     {
         // HEAD is a GET whose body is thrown away. Uptime checkers and link previews send it, and a
@@ -111,6 +120,13 @@ public static class ErrorHandling
         _ => $"The request finished with status {status}."
     };
 
+    /// <summary>Writes one problem document, optionally with per-field errors the form can show.</summary>
+    /// <param name="ctx">The request being answered.</param>
+    /// <param name="status">The HTTP status to send.</param>
+    /// <param name="title">A short, stable label for the failure.</param>
+    /// <param name="detail">One sentence a person can read and act on.</param>
+    /// <param name="errors">Field name to message, for a form that needs to mark the inputs.</param>
+    /// <returns>A task that completes when the body has been written.</returns>
     public static async Task WriteProblem(HttpContext ctx, int status, string title, string detail,
         IDictionary<string, string>? errors = null)
     {

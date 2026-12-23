@@ -1,10 +1,18 @@
 namespace SmartLogin.Api.Services;
 
+/// <summary>How this deployment signs and validates its tokens. Nothing here has a default key.</summary>
 public class JwtOptions
 {
+    /// <summary>The signing key. Supplied by <c>JWT_KEY</c>; the API refuses to start without it.</summary>
     public string Key { get; init; } = string.Empty;
+
+    /// <summary>Who issued the token. Defaults to <c>smartlogin-api</c>.</summary>
     public string Issuer { get; init; } = "smartlogin-api";
+
+    /// <summary>Who the token is for. Defaults to <c>smartlogin-web</c>.</summary>
     public string Audience { get; init; } = "smartlogin-web";
+
+    /// <summary>Token lifetime in minutes. One hour by default; there is no refresh token yet.</summary>
     public int ExpiryMinutes { get; init; } = 60;
 
     public static JwtOptions FromConfiguration(IConfiguration config)

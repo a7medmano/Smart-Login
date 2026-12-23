@@ -7,6 +7,7 @@ import { AuthService } from '../auth/auth.service';
   selector: 'app-login',
   imports: [FormsModule, RouterLink],
   template: `
+    <!-- Login card: the whole page is this form and the link to sign up. -->
     <div class="container my-5 w-75 text-center">
       <div class="w-75 m-auto p-5 bg-form">
         <h1>Smart Login System</h1>

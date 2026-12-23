@@ -6,8 +6,14 @@ using SmartLogin.Api.Models;
 
 namespace SmartLogin.Api.Services;
 
+/// <summary>Issues the signed bearer token the page sends on every protected call.</summary>
+/// <param name="options">The key, issuer, audience and lifetime read from the environment.</param>
 public class TokenService(JwtOptions options)
 {
+    /// <summary>Signs a token for one account.</summary>
+    /// <param name="user">The account the token speaks for; only its id, email and name are claimed.</param>
+    /// <param name="expiresAt">Set to the moment the token stops being accepted.</param>
+    /// <returns>The compact JWT as a string.</returns>
     public string CreateToken(User user, out DateTimeOffset expiresAt)
     {
         expiresAt = DateTimeOffset.UtcNow.AddMinutes(options.ExpiryMinutes);

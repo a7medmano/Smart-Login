@@ -60,3 +60,48 @@ cd web && npm run build -- --configuration production   # dist/web/browser
 ```
 
 Set `CORS_ORIGINS` on the API to the deployed site's origin.
+
+## Decisions, and why
+
+**The password is a PBKDF2-SHA256 hash with 100k iterations and a per-account salt**, stored as
+`iterations.salt.hash`. The original kept the password itself in `localStorage`, which meant anyone
+with the browser profile had every account. Verification compares in constant time.
+
+**A one-hour JWT, signed with `JWT_KEY` from the environment.** The API refuses to start without a
+key rather than falling back to a default, because a default key is the same as no signature at all.
+There is no refresh token yet: the token simply expires and the person signs in again. That is
+deliberate for now and it is the next thing to change.
+
+**Sign-in answers one 401 for every failure.** Wrong password, unknown address and a malformed body
+all return the same title, detail and status, so the endpoint cannot be used to ask whether an
+address has an account. The `traceId` differs per request by design, and the test compares the
+fields a caller can read meaning from rather than the bytes.
+
+**The unique index on `Email` is the real guard, not the check before it.** Two sign-ups for one
+address can both pass an existence check; the second `SaveChanges` then loses the race and is
+answered as a conflict, not a 500.
+
+**Validation runs on the server, not only in the browser.** The browser check is a courtesy to the
+person typing; the API is reachable without the page. `UserValidation` is the same rule set the page
+enforces, and the tests send SQL, markup and a NUL byte through it.
+
+**Rate limiting is per address and per process.** 20 sign-in attempts a minute per caller and a
+global ceiling on sign-up traffic. The address a caller reports cannot be trusted behind a proxy,
+which is why the ceiling exists alongside it.
+
+## Tests
+
+Ten tests in `api.Tests`, hosting the real API in process against a throwaway SQLite file per run,
+so no test can pass on a row another test left behind. Each one is named for the break it catches;
+the file's summaries say which break, not what the code does.
+
+The first red run was the assertion being wrong about the layer, not the code being broken: the
+enumeration test compared two problem documents byte for byte, when they differ by `traceId` by
+design. It now compares the fields a caller can read meaning from. Read a red run as "which of the
+two is wrong" before changing anything.
+
+## What is not here yet
+
+Email verification and password reset, behind a provider interface whose provider slot is empty
+until the owner decides on one. Refresh-token sessions with revoke. Both change the schema, so they
+are planned with that called out rather than slipped in.

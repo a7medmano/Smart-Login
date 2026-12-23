@@ -5,6 +5,7 @@ namespace SmartLogin.Api.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
+    /// <summary>The accounts. One row per address; the unique index is what actually enforces that.</summary>
     public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

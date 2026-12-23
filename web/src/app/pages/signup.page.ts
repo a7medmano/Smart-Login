@@ -12,6 +12,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
   selector: 'app-signup',
   imports: [FormsModule, RouterLink],
   template: `
+    <!-- Sign-up card: the only block on this page. -->
     <div class="container my-5 w-75 text-center">
       <div class="w-75 m-auto p-5 bg-form">
         <h1>Smart Login System</h1>

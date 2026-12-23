@@ -5,6 +5,9 @@ namespace SmartLogin.Api.Services;
 /// <summary>PBKDF2-SHA256, 100k iterations. Format: iterations.salt.hash (base64).</summary>
 public class PasswordHasher
 {
+    /// <summary>Derives a new stored hash for a password. Each call uses a fresh salt.</summary>
+    /// <param name="password">The plain password. It is never stored or logged.</param>
+    /// <returns>The stored form, <c>iterations.salt.hash</c>, both parts base64.</returns>
     private const int Iterations = 100_000;
     private const int SaltSize = 16;
     private const int KeySize = 32;
@@ -16,6 +19,10 @@ public class PasswordHasher
         return $"{Iterations}.{Convert.ToBase64String(salt)}.{Convert.ToBase64String(key)}";
     }
 
+    /// <summary>Checks a typed password against a stored hash in constant time.</summary>
+    /// <param name="password">The plain password to check.</param>
+    /// <param name="stored">A value produced by <see cref="Hash"/>.</param>
+    /// <returns><c>true</c> when the password matches; <c>false</c> for a mismatch or an unreadable stored value.</returns>
     public bool Verify(string password, string stored)
     {
         var parts = stored.Split('.');

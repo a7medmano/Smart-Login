@@ -8,11 +8,23 @@ using SmartLogin.Api.Services;
 
 namespace SmartLogin.Api.Endpoints;
 
+/// <summary>The sign-up form. Every field is nullable because a caller can send anything.</summary>
+/// <param name="Name">One to three capitalised words.</param>
+/// <param name="Email">A real-looking address; normalised to lower case before it is stored.</param>
+/// <param name="Password">Six to sixteen characters with a digit and one of <c>!@#$%^&amp;*</c>.</param>
 public record RegisterRequest(string? Name, string? Email, string? Password);
+
+/// <summary>The sign-in form.</summary>
+/// <param name="Email">The address as typed; matched case-insensitively.</param>
+/// <param name="Password">The plain password, checked against the stored hash.</param>
 public record LoginRequest(string? Email, string? Password);
 
+/// <summary>Sign-up, sign-in and the signed-in account, all under <c>/api/auth</c>.</summary>
 public static class AuthEndpoints
 {
+    /// <summary>Adds the auth routes to the application.</summary>
+    /// <param name="app">The endpoint route builder being configured.</param>
+    /// <returns>The same builder, so calls can be chained.</returns>
     public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/auth").WithTags("Auth");

@@ -5,6 +5,7 @@ import { AuthService } from '../auth/auth.service';
 @Component({
   selector: 'app-home',
   template: `
+    <!-- Signed-in home: the only block on this page. -->
     <nav class="navbar navbar-expand-lg">
       <div class="container">
         <a class="navbar-brand text-light" href="#">SMART LOGIN</a>

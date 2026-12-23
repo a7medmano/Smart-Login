@@ -20,7 +20,8 @@ services:
   # The Angular build, served as a static site. Vercel's Git import is not connected to this account
   # (its deploys have always gone out through the CLI with a project-scoped token), and this needs no
   # token and no quota: Render builds it from the same branch as the API.
-  - type: static_site
+  - type: web
+    runtime: static
     name: smart-login-ng
     rootDir: web
     buildCommand: npm ci && npm run build -- --configuration production

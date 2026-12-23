@@ -103,7 +103,7 @@ export class SignupPage {
   }
 
   private fail(): void {
-    this.status.set('Invalid inpute');
+    this.status.set('Invalid input');
     this.failed.set(true);
   }
 }

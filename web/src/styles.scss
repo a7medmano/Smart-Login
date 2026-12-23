@@ -1,0 +1,22 @@
+// The two colours the original pages are built from, named once so the Sass and the
+// Tailwind theme cannot disagree.
+$smart-bg: #24353f;
+$smart-accent: #17a2b8;
+
+// The shipped look comes from the original stylesheets in public/css, loaded exactly as the static
+// pages loaded them. What is here is the little the Angular build needs on top: a disabled button
+// while a request is in flight, and an error line that keeps its own colour under the dark panel.
+button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.bg-form {
+  .text-danger {
+    color: #ff8a8a !important;
+  }
+}
+
+a {
+  cursor: pointer;
+}

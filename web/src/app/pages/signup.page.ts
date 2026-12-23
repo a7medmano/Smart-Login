@@ -58,8 +58,8 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
         <span class="" [class.text-danger]="failed()">{{ status() }}</span>
 
         <p class="text-light">
-          Don’t have an account?
-          <a routerLink="/" class="text-light text-decoration-none">Signin</a>
+          Already have an account?
+          <a routerLink="/" class="text-light text-decoration-none">Sign in</a>
         </p>
       </div>
     </div>

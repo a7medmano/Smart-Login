@@ -1,3 +1,7 @@
+@use 'tokens' as t;
+
+// Moved out of public/css, where index.html loaded it verbatim: not compiled, not minified.
+
 /*
 * Prefixed by https://autoprefixer.github.io
 * PostCSS: v8.4.14,
@@ -6,16 +10,16 @@
 */
 
 body {
-  background-color: #24353f;
+  background-color: t.$bg;
   font-family: "Titillium Web", sans-serif;
 }
 h1 {
-  color: #17a2b8;
+  color: t.$accent;
 
   font-weight: 600;
 }
 .bg-form {
-  background-color: #24353f;
+  background-color: t.$bg;
   -webkit-box-shadow: -5px 2px 54px -9px rgba(0, 0, 0, 1);
           box-shadow: -5px 2px 54px -9px rgba(0, 0, 0, 1);
   padding: 0 20px;
@@ -23,7 +27,7 @@ h1 {
 
 input {
   background-color: inherit !important;
-  color: #fff !important;
+  color: t.$paper !important;
 }
 input::-webkit-input-placeholder {
   color: rgba(255, 255, 255, 0.5) !important;
@@ -49,14 +53,14 @@ button:focus {
           box-shadow: 0 0 0 0.2rem #17a2b880;
 }
 button:hover {
-  color: #fff !important;
+  color: t.$paper !important;
 }
 p a:hover {
   text-decoration: underline !important;
 }
 
 nav {
-  background-color: #24353f !important;
+  background-color: t.$bg !important;
   -webkit-box-shadow: -5px 2px 54px -9px rgba(0, 0, 0, 1);
           box-shadow: -5px 2px 54px -9px rgba(0, 0, 0, 1);
 }

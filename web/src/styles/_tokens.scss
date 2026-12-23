@@ -1,0 +1,11 @@
+// Smart-Login's palette. These two colours were already the only ones the page used, so the tokens
+// are the same values the old $smart-bg / $smart-accent held - now in one place the partials share.
+$bg: #24353f;
+$accent: #17a2b8;
+$paper: #fff;
+
+$font-ui: "Titillium Web", sans-serif;
+
+// The two breakpoints the page's media.css carried.
+$md: 992px;
+$xl: 1400px;

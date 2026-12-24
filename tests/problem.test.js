@@ -65,3 +65,9 @@ test('the console line carries the same reference', () => {
     console.error = original;
   }
 });
+
+test('recording with no storage at all still works and still gives a reference', () => {
+  // This is the case the page actually hits when localStorage is blocked: no storage, no throw.
+  const entry = ProblemLog.record('signup', 'no storage available', { console: false, now: 1700000000000, random: 0.3 });
+  assert.match(entry.reference, /^SL-/);
+});

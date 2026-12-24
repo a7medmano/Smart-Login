@@ -4,10 +4,10 @@
  * mints its own: a reference is worth exactly as much as the fact that it is written down once.
  */
 (function (root, factory) {
-  var api = factory();
+  var api = factory(root);
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.ProblemLog = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   var KEY = 'sl-problems';
   var LIMIT = 20;
   var PREFIX = 'SL';

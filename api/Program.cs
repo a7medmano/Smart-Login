@@ -107,6 +107,9 @@ builder.Services.AddRateLimiter(options =>
 
 var app = builder.Build();
 
+// First: every request gets an id, and every answer says what it was.
+app.UseRequestId();
+
 // First in the pipeline: HEAD behaves like GET, control characters are refused, and every failure
 // leaves as a problem document. UseRouting is called explicitly so those run before route matching.
 app.UseProblemResponses();

@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Configuration;
 
 namespace SmartLogin.Api.Tests;
 
@@ -22,7 +24,19 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         Environment.SetEnvironmentVariable("JWT_ISSUER", "smartlogin-api");
         Environment.SetEnvironmentVariable("JWT_AUDIENCE", "smartlogin-web");
         Environment.SetEnvironmentVariable("DATABASE_URL", null);
-        Environment.SetEnvironmentVariable("ConnectionStrings__Default", $"Data Source={_databasePath}");
+        // The connection string is set per host below, not here: a process-wide variable is shared by
+        // every factory in the run, so a second test class could migrate the first one's file.
+    }
+
+    /// <summary>
+    /// Gives this factory's host its own database file. Host configuration is read before the app's
+    /// builder runs, and it belongs to this factory alone, so two test classes can never share a file.
+    /// </summary>
+    protected override IHost CreateHost(IHostBuilder builder)
+    {
+        builder.ConfigureHostConfiguration(configuration => configuration.AddInMemoryCollection(
+            new Dictionary<string, string?> { ["ConnectionStrings:Default"] = $"Data Source={_databasePath}" }));
+        return base.CreateHost(builder);
     }
 
     /// <inheritdoc />

@@ -7,12 +7,49 @@ var btnRegister = document.getElementById("btnRegister");
 var btnLogin = document.getElementById("btnLogin");
 var h1UserName = document.getElementById("h1UserName");
 
-var clients;
-if (JSON.parse(localStorage.getItem("client")) != null) {
-  var clients = JSON.parse(localStorage.getItem("client"));
-} else {
-  clients = [];
+// Every read of the saved accounts goes through here. A corrupt or unreadable store used to throw
+// inside a click handler and leave the page looking dead; now it says so and keeps a reference.
+function readClients() {
+  var raw = null;
+  try {
+    raw = localStorage.getItem("client");
+  } catch (e) {
+    ProblemLog.record("signup", "localStorage refused to be read: " + e.message);
+    return [];
+  }
+  if (!raw) return [];
+  try {
+    var parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    var problem = ProblemLog.record("signup", "the saved accounts were unreadable: " + e.message);
+    showNotice("Your saved accounts could not be read. Reference " + problem.reference + ".");
+    return [];
+  }
 }
+
+function saveClients(list) {
+  try {
+    localStorage.setItem("client", JSON.stringify(list));
+    return true;
+  } catch (e) {
+    var problem = ProblemLog.record("signup", "localStorage refused the write: " + e.message);
+    showNotice("This browser would not save your account. Reference " + problem.reference + ".");
+    return false;
+  }
+}
+
+function showNotice(text) {
+  var target = (btnRegister && btnRegister.nextElementSibling) ||
+    (btnLogin && btnLogin.nextElementSibling) ||
+    document.getElementById("formNotice");
+  if (!target) return;
+  target.textContent = text;
+  target.classList.remove("text-danger");
+  target.classList.add("text-danger");
+}
+
+var clients = readClients();
 
 function addClient() {
   if (
@@ -27,13 +64,12 @@ function addClient() {
       password: passwordInput.value,
     };
     clients.push(client);
-    localStorage.setItem("client", JSON.stringify(clients));
+    if (!saveClients(clients)) return;
     clearForm();
-    btnRegister.nextElementSibling.innerHTML = "Success";
+    btnRegister.nextElementSibling.textContent = "Success";
     btnRegister.nextElementSibling.classList.remove("text-danger");
   } else {
-    btnRegister.nextElementSibling.innerHTML = "Invalid inpute";
-    btnRegister.nextElementSibling.classList.add("text-danger");
+    showNotice("Check the name, email and password rules, then try again.");
   }
 }
 
@@ -47,11 +83,15 @@ if (btnLogin) {
   btnLogin.addEventListener("click", function (e) {
     if (loginClient(emailLoginInput.value, passwordLoginInput.value)) {
       btnLogin.parentElement.setAttribute("href", "home.html");
-      localStorage.setItem(
-        "message",
-        "Welcome " + JSON.parse(localStorage.getItem("client"))[index].name
-      );
+      try {
+        localStorage.setItem("message", "Welcome " + clients[index].name);
+      } catch (e) {
+        var problem = ProblemLog.record("login", "localStorage refused the write: " + e.message);
+        showNotice("Signed in, but this browser would not remember you. Reference " + problem.reference + ".");
+      }
     } else {
+      // This branch used to be empty: a wrong password did nothing at all and looked like a dead button.
+      showNotice("That email and password do not match a saved account.");
     }
   });
 }
@@ -69,10 +109,7 @@ if (btnRegister) {
 var index;
 function loginClient(email, password) {
   for (var i = 0; i < clients.length; i++) {
-    if (
-      email == JSON.parse(localStorage.getItem("client"))[i].email &&
-      password == JSON.parse(localStorage.getItem("client"))[i].password
-    ) {
+    if (email == clients[i].email && password == clients[i].password) {
       index = i;
       return true;
     }
@@ -97,7 +134,7 @@ function validtionForm(element) {
 
 function validData(elemnt) {
   for (var i = 0; i < clients.length; i++) {
-    if (elemnt.value == JSON.parse(localStorage.getItem("client"))[i].email) {
+    if (elemnt.value == clients[i].email) {
       return false;
     }
   }

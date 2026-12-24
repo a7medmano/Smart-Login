@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SmartLogin.Api.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d8da478f2436f791c9ab9fed0c6f240ac7a9ae8c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9723c308b6467a1c67f082b2bb34fd786d144b9e")]
 [assembly: System.Reflection.AssemblyProductAttribute("SmartLogin.Api.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SmartLogin.Api.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

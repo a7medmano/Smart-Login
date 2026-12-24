@@ -1,13 +1,18 @@
 name: CI
 
+# Two things live in this repo: the .NET API the site talks to, and the static page itself. The page's
+# own logic is the reference log, which fails silently when it fails, so it is tested here too.
+
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+
   api:
     name: API build and tests
     runs-on: ubuntu-latest
@@ -40,3 +45,17 @@ jobs:
       - run: npm ci
       - name: Build
         run: npx ng build --configuration production
+
+  test:
+    name: Reference log tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test
+        run: npm test
+      - name: The page's script parses
+        run: node --check js/main.js && node --check js/problem.js

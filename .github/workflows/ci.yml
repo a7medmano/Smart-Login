@@ -1,0 +1,28 @@
+name: CI
+
+# The page has no build step, so this is the only thing that runs on a push: the reference log's
+# tests. They exist because the failure that matters here is silent - a corrupt store or a refused
+# write used to leave the page looking dead with nothing to quote.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Reference log tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test
+        run: npm test
+      - name: The page's script parses
+        run: node --check js/main.js && node --check js/problem.js
